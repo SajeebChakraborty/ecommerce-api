@@ -1,0 +1,12 @@
+openapi: 3.0.3
+info:
+  title: Order Management API
+  version: 1.0.0
+
+paths:
+  /api/v1/products:
+    get:
+      summary: List products
+      responses:
+        '200':
+          description: OK

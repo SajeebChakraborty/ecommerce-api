@@ -4,6 +4,10 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\User;
+use App\Models\Product;
+use App\Models\ProductVariant;
+use App\Models\Inventory;
 
 class DatabaseSeeder extends Seeder
 {
@@ -12,11 +16,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+       $admin = User::factory()->create(['email'=>'admin@example.com','role'=>'admin']);
+        $vendor = User::factory()->create(['email'=>'vendor@example.com','role'=>'vendor']);
+        $customer = User::factory()->create(['email'=>'customer@example.com','role'=>'customer']);
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        Product::factory(10)->create()->each(function($p) {
+            $v = ProductVariant::factory()->create(['product_id'=>$p->id]);
+            Inventory::factory()->create(['product_variant_id'=>$v->id,'quantity'=>50]);
+        });
     }
 }

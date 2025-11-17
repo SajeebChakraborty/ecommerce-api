@@ -18,6 +18,10 @@ class EventServiceProvider extends ServiceProvider
         Registered::class => [
             SendEmailVerificationNotification::class,
         ],
+        \App\Events\OrderPlaced::class => [
+            \App\Listeners\SendOrderPlacedEmail::class,
+            // other listeners like GenerateInvoiceJob can be queued here
+        ],
     ];
 
     /**
